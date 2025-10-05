@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental Square Clinic Reviews</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ccefff, #ffffff);
+      background-attachment: fixed;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    /* Tooth-like background circles */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 153, 255, 0.08);
+      border-radius: 50%;
+      top: -150px;
+      left: -150px;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: rgba(0, 204, 255, 0.08);
+      border-radius: 50%;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      z-index: 1;
+    }
+
+    .header h1 {
+      color: #0066cc;
+      font-size: 32px;
+      margin: 10px 0;
+    }
+
+    .header img {
+      width: 70px;
+    }
+
+    .review-box {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+      width: 480px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    p {
+      color: #333;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    textarea {
+      width: 100%;
+      height: 130px;
+      margin: 15px 0;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 15px;
+      line-height: 1.4;
+      background: #f9f9f9;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .copy-btn { background: #3498db; color: #fff; }
+    .change-btn { background: #e67e22; color: #fff; }
+    .review-btn { background: #2ecc71; color: #fff; }
+
+    button:hover { transform: scale(1.08); opacity: 0.9; }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #444;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616490.png" alt="Tooth Icon">
+    <h1>Dental Square Clinic</h1>
+  </div>
+
+  <div class="review-box">
+    <p>Copy this text and paste in Google Review:</p>
+    <textarea id="reviewText" readonly></textarea><br>
+    <button class="copy-btn" onclick="copyText()">Copy Text</button>
+    <button class="change-btn" onclick="changeReview()">Change Review</button>
+    <button class="review-btn" onclick="leaveReview()">Leave a Review</button>
+  </div>
+
+  <div class="footer">
+    © 2025 Dental Square Clinic | Best Dentist in Patna 🦷
+  </div>
+
+  <script>
+    const reviews = [
+      "Amazing experience at Dental Square Clinic. Very professional staff!",
+      "Best dental clinic in Patna! Painless treatment and caring doctors.",
+      "Super clean and hygienic clinic. Highly recommended!",
+      "Got my braces here, the results are excellent!",
+      "Doctors are very polite and skilled. Loved the service!",
+      "I had a painless root canal here. Fantastic experience!",
+      "Very modern equipment and friendly environment.",
+      "Best dentist in Patna. I trust them completely!",
+      "Affordable and professional dental care.",
+      "Highly satisfied with my treatment at Dental Square.",
+      "Excellent care, quick service, and very clean clinic.",
+      "The staff are very supportive and kind.",
+      "Best teeth whitening service I ever had.",
+      "I felt very comfortable during my treatment.",
+      "Highly recommended for family dental care.",
+      "They explained everything in detail before treatment.",
+      "The best dental care experience in my life.",
+      "Very gentle and caring approach by the doctors.",
+      "I was very nervous but they made me comfortable.",
+      "Best clinic for painless root canal in Patna.",
+      "My smile looks amazing now, thanks to them!",
+      "Professional, caring, and friendly staff.",
+      "Excellent dental hygiene maintained in the clinic.",
+      "Doctors are very knowledgeable and experienced.",
+      "The waiting time was very short.",
+      "They follow proper safety and hygiene measures.",
+      "I recommend Dental Square Clinic to everyone.",
+      "Affordable prices and excellent treatment quality.",
+      "Best dental implants experience I ever had.",
+      "Very neat and clean clinic environment.",
+      "The doctor is very approachable and kind.",
+      "They use latest technology and equipment.",
+      "The staff treated me like family.",
+      "Amazing place for kids’ dental treatment.",
+      "Very satisfied with my overall experience.",
+      "They care about patients’ comfort a lot.",
+      "The doctor listens patiently to all queries.",
+      "Painless treatment and quick recovery.",
+      "Very professional approach to every case.",
+      "Hygienic and modern dental care.",
+      "My tooth extraction was smooth and painless.",
+      "The clinic atmosphere is calm and relaxing.",
+      "The best orthodontist in Patna is here.",
+      "Excellent results from my dental treatment.",
+      "I am very happy with my new smile.",
+      "They are truly the best dental clinic.",
+      "Trustworthy and reliable dentists.",
+      "Best cosmetic dentistry services in Patna.",
+      "Staff is always smiling and helpful.",
+      "Very advanced clinic setup.",
+      "My child had a great experience here.",
+      "They provide painless dental treatments.",
+      "Quick appointments and great service.",
+      "Highly professional dental care team.",
+      "I recommend them to all my friends.",
+      "Best dental consultation experience.",
+      "Very cost effective dental care.",
+      "The doctors are perfectionists.",
+      "I got my crowns done here, perfect fit.",
+      "Excellent scaling and polishing service.",
+      "Painless and quick dental filling.",
+      "Staff explains everything in detail.",
+      "Very gentle treatment for seniors.",
+      "The clinic interior is beautiful.",
+      "I had zero pain during treatment.",
+      "Best dentist for braces in Patna.",
+      "I am extremely satisfied with the care.",
+      "Friendly, polite, and professional team.",
+      "I had an amazing dental implant here.",
+      "My smile makeover was perfect.",
+      "Great care and affordable treatment.",
+      "They use modern painless techniques.",
+      "The staff made me feel at ease.",
+      "Very hygienic and sanitized clinic.",
+      "The root canal was smooth and painless.",
+      "Doctors are very supportive and kind.",
+      "My whole family visits this clinic.",
+      "I had a comfortable treatment experience.",
+      "Staff is very professional and polite.",
+      "Excellent dental hygiene standards.",
+      "Truly the best dental care in Patna.",
+      "Doctors are highly skilled.",
+      "I had zero discomfort during treatment.",
+      "Highly reliable and trustworthy clinic.",
+      "The environment is very positive.",
+      "Best place for painless dentistry.",
+      "I am happy with the results.",
+      "They treat with utmost care.",
+      "Affordable yet best dental care.",
+      "I recommend them for implants.",
+      "Excellent treatment quality.",
+      "Doctors are very compassionate.",
+      "Best dental crowns and bridges.",
+      "Very clean and hygienic place.",
+      "Best clinic for all dental needs.",
+      "Amazing experience every time.",
+      "My kids love coming here.",
+      "Excellent professional dental team.",
+      "I had a smooth tooth extraction.",
+      "Staff is extremely helpful.",
+      "Painless and modern dentistry.",
+      "I would rate them 5 stars!",
+      "Highly recommended for everyone."
+    ];
+
+    let index = 0;
+    document.getElementById("reviewText").value = reviews[index];
+
+    function copyText() {
+      const text = document.getElementById("reviewText");
+      text.select();
+      document.execCommand("copy");
+      alert("Review copied!");
+    }
+
+    function changeReview() {
+      index = (index + 1) % reviews.length;
+      document.getElementById("reviewText").value = reviews[index];
+    }
+
+    function leaveReview() {
+      window.open("https://g.page/r/Ccp713Yky-6gEBM/review", "_blank");
+    }
+  </script>
+</body>
+</html>
